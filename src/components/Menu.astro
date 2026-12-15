@@ -1,5 +1,32 @@
 ---
+import { getEntry } from 'astro:content';
 import Section from './Section.astro';
+const { data } = (await getEntry('menu', 'menu'))!;
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 ---
 
-<Section id="menu" title="Café menu" />
+<Section id="menu" title="Café menu">
+  {/* Read like the board at the counter: a column per pair of groups from 48rem, each group kept whole. */}
+  <div class="md:columns-2 md:gap-x-16 lg:gap-x-24">
+    {
+      data.groups.map((group) => (
+        <div class="mb-block break-inside-avoid last:mb-0 border-t border-glaze pt-5">
+          <h3 class="text-heading">{group.name}</h3>
+          <ul class="mt-5 space-y-4">
+            {group.items.map((item) => (
+              <li>
+                {/* The price sits on the name's last line, after a dotted leader, so a long name keeps its price beside it. */}
+                <div class="flex items-baseline-last gap-3">
+                  <span class="menu-name min-w-0 font-medium">{item.name}</span>
+                  <span aria-hidden="true" class="min-w-6 flex-1 border-b-2 border-dotted border-glaze" />
+                  <span class="menu-price shrink-0 font-medium whitespace-nowrap tabular-nums">{usd.format(item.price)}</span>
+                </div>
+                {item.description && <p class="mt-0.5 pr-16 text-small text-pretty text-iron/80">{item.description}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>
