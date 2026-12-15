@@ -1,20 +1,46 @@
 # sample: true means these beans and prices are placeholders; replace them, then set sample to false.
+# Regions are real; farm and producer names are invented. The page shows the beans in this order.
+# roast: light, medium or dark · price: US dollars per bag · bagGrams: bag weight in grams
 sample: true
 season: Winter 2026
 beans:
   - name: Glaze
-    origin: Huila, Colombia
-    producer: Finca La Esperanza
+    origin: Yirgacheffe, Ethiopia
+    producer: Ardi Hill smallholders
     process: Washed
     roast: light
-    notes: [red apple, caramel, jasmine]
-    price: 19
+    notes: [bergamot, lemon curd, black tea]
+    price: 21
+    bagGrams: 250
+  - name: Raku
+    origin: Tarrazú, Costa Rica
+    producer: Las Nubecitas micro-mill
+    process: Honey
+    roast: light
+    notes: [apricot, honeycomb, almond]
+    price: 22.5
+    bagGrams: 250
+  - name: Slip
+    origin: Huila, Colombia
+    producer: Finca Loma Clara
+    process: Washed
+    roast: medium
+    notes: [red apple, panela, orange zest]
+    price: 18
     bagGrams: 250
   - name: Bisque
-    origin: Sidama, Ethiopia
-    producer: Guji Smallholders Co-op
+    origin: Cerrado Mineiro, Brazil
+    producer: Fazenda Serra do Vento
     process: Natural
     roast: medium
-    notes: [blueberry, cocoa, honey]
-    price: 21
+    notes: [milk chocolate, hazelnut, brown sugar]
+    price: 16
+    bagGrams: 250
+  - name: Stoneware
+    origin: Gayo Highlands, Indonesia
+    producer: Bukit Kabut growers’ co-op
+    process: Wet-hulled
+    roast: dark
+    notes: [dark chocolate, cedar, molasses]
+    price: 17
     bagGrams: 250
