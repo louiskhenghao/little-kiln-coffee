@@ -1,8 +1,26 @@
 ---
+import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
+import photo from '../assets/photos/hero.jpg';
 const { data } = (await getEntry('story', 'story'))!;
 ---
-<section id="top">
-  <h1>{data.headline}</h1>
-  <p>{data.intro}</p>
+
+<section
+  id="top"
+  class="bg-celadon lg:grid lg:min-h-[min(calc(100svh-var(--spacing-header)),60rem)] lg:grid-cols-2"
+>
+  <div class="px-page pt-8 pb-12 lg:self-center lg:py-16 lg:pr-12">
+    <h1 class="text-hero">{data.headline}</h1>
+    <p class="mt-5 max-w-[32ch] text-lead lg:mt-8">{data.intro}</p>
+    <a href="#visit" class="btn mt-7 lg:mt-10">Visit the café</a>
+  </div>
+  {/* The box is narrower than the photo, so sizes asks for the width of the uncropped photo. */}
+  <Image
+    src={photo}
+    alt="A handmade mug with a pale green glaze on a worn wooden table, against a plain wall in daylight"
+    widths={[640, 960, 1280, 1600, 2000]}
+    sizes="(width >= 64rem) 90vw, 150vw"
+    priority
+    class="aspect-square w-full rounded-tl-kiln object-cover object-[42%_50%] lg:aspect-auto lg:h-full"
+  />
 </section>

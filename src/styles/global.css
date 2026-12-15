@@ -1,1 +1,102 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+
+/*
+  Celadon and cobalt: the colours of a glazed cup.
+
+  Which text may sit on which background (contrast ratio; WCAG AA needs 4.5, or 3 for large text):
+
+                  on porcelain   on celadon   on cobalt   on iron   on glaze
+    iron              14.9          12.4          -           -         6.1
+    cobalt             8.0           6.6          -           -          -
+    porcelain           -             -          8.0        14.9         -
+    celadon             -             -          6.6        12.4         -
+    glaze               -             -           -          6.1         -
+
+  "-" means do not use it for text. Glaze on a pale background is for lines and shapes only.
+  Cobalt marks what can be pressed (buttons and links) and the kiln in the wordmark.
+*/
+@theme {
+  --color-*: initial; /* only the palette below exists as utilities */
+  --color-porcelain: #f6f9f6;
+  --color-celadon: #dce6de;
+  --color-glaze: #8fa79a;
+  --color-iron: #1d2422;
+  --color-cobalt: #27489a;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* hero: h1 · title: h2 · heading: h3 · lead: opening paragraph · body · small: notes */
+  --text-hero: clamp(2.875rem, 0.75rem + 4.6vw, 5.5rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.02em;
+  --text-title: clamp(2.25rem, 1.7rem + 2.3vw, 3.75rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.02em;
+  --text-heading: clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.01em;
+  --text-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
+  --text-lead--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+
+  /* page: side margins, content stops at 80rem · section: above and below · block: h2 to content, and between blocks */
+  --spacing-page: max(clamp(1.25rem, 5vw, 5rem), calc((100vw - 80rem) / 2));
+  --spacing-section: clamp(4.5rem, 9vw, 8rem);
+  --spacing-block: clamp(2rem, 4vw, 3.5rem);
+  /* what stays on screen of the sticky header: the link row on a phone, all of it from 48rem */
+  --spacing-header: 3rem;
+
+  --radius-button: 0.5rem;
+  --radius-kiln: clamp(7rem, 26vw, 24rem); /* the arch of a kiln mouth, on the opening photo */
+}
+
+@layer base {
+  :root {
+    @media (width >= 48rem) {
+      --spacing-header: 5rem;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-porcelain font-sans text-body text-iron;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold text-balance;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-cobalt;
+  }
+}
+
+@layer components {
+  /* The main button. Use it on an <a> or a <button>. */
+  .btn {
+    @apply inline-flex min-h-13 items-center justify-center rounded-button bg-cobalt px-7 py-3 text-body leading-tight font-semibold text-porcelain transition-colors;
+
+    &:hover {
+      background-color: color-mix(in oklab, var(--color-cobalt), var(--color-iron) 35%);
+    }
+  }
+
+  /* A link inside text. */
+  .link {
+    @apply font-medium text-cobalt underline decoration-1 underline-offset-4;
+
+    &:hover {
+      @apply decoration-2;
+    }
+  }
+}
