@@ -1,0 +1,32 @@
+---
+import Wordmark from './Wordmark.astro';
+
+const links = [
+  ['#story', 'Our story'],
+  ['#beans', 'Beans'],
+  ['#menu', 'Menu'],
+  ['#visit', 'Find us'],
+];
+---
+
+{/* On a phone the wordmark row (4rem) scrolls away and the link row stays; focusing the wordmark brings it back. */}
+<header
+  class="sticky -top-16 z-10 flow-root bg-celadon px-page has-[.home:focus-visible]:top-0 md:top-0 md:flex md:h-header md:items-center md:justify-between"
+>
+  <a href="/" class="home my-2 flex h-12 w-fit items-center">
+    <Wordmark class="h-10 md:h-11" />
+  </a>
+  <nav aria-label="Sections">
+    <ul class="flex h-12 items-center justify-between md:gap-10">
+      {
+        links.map(([href, label]) => (
+          <li>
+            <a href={href} class="flex h-12 items-center font-medium text-cobalt decoration-2 underline-offset-8 hover:underline">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

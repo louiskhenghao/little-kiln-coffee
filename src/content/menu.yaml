@@ -1,0 +1,33 @@
+# sample: true means this menu and these prices are placeholders; replace them, then set sample to false.
+# Prices are in US dollars. Give a description only where the name needs explaining.
+sample: true
+groups:
+  - name: Espresso drinks
+    items:
+      - { name: Espresso, price: 3.5 }
+      - { name: Macchiato, description: "Espresso with a spoonful of milk foam", price: 3.75 }
+      - { name: Cortado, description: "Equal parts espresso and steamed milk", price: 4.25 }
+      - { name: Flat white, description: "Double shot with a thin layer of silky milk", price: 4.75 }
+      - { name: Cappuccino, price: 4.75 }
+      - { name: Latte, price: 5 }
+      - { name: Espresso tonic, description: "Double shot over tonic water and ice", price: 5.5 }
+  - name: Filter coffee
+    items:
+      - { name: Batch brew, description: "Today’s filter coffee, ready to pour", price: 3.25 }
+      - { name: Pour-over, description: "Any of this season’s beans, brewed by hand", price: 5.5 }
+      - { name: Side-by-side tasting flight, description: "Two pour-overs of different beans, to compare", price: 9.5 }
+      - { name: Cold brew, description: "Steeped for 18 hours, served over ice", price: 5 }
+  - name: Other drinks
+    items:
+      - { name: Chai latte, price: 5 }
+      - { name: Hot chocolate, price: 4.5 }
+      - { name: Matcha latte, price: 5.5 }
+      - { name: Pot of loose-leaf tea, description: "Green, black or chamomile", price: 4 }
+      - { name: Fresh orange juice, price: 4.5 }
+  - name: Things to eat
+    items:
+      - { name: Butter croissant, price: 4.25 }
+      - { name: Cardamom bun, description: "Baked here each morning", price: 4.5 }
+      - { name: Banana bread, description: "Toasted, with salted butter", price: 4 }
+      - { name: Sourdough toast, description: "Cultured butter and house jam", price: 6 }
+      - { name: Granola bowl, description: "Greek yogurt, honey and seasonal fruit", price: 8.5 }

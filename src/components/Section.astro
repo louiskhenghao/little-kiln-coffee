@@ -1,0 +1,15 @@
+---
+// Shared shell for the sections after the opening: jump-link id, h2, page width and vertical spacing.
+// `class` is for the background, e.g. class="bg-celadon".
+interface Props {
+  id: string;
+  title: string;
+  class?: string;
+}
+const { id, title, class: className } = Astro.props;
+---
+
+<section id={id} class:list={['px-page py-section', className]}>
+  <h2 class="mb-block text-title">{title}</h2>
+  <slot />
+</section>

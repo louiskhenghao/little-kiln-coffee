@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import photo from '../assets/photos/story.jpg';
+import Section from './Section.astro';
+const entry = (await getEntry('story', 'story'))!;
+const { Content } = await render(entry);
+---
+
+<Section id="story" title={entry.data.title}>
+  <Image
+    src={photo}
+    alt="Clay-covered hands shaping a bowl on a pottery wheel"
+    widths={[480, 800, 1200, 1600, 2256]}
+    sizes="(width >= 90rem) 80rem, 100vw"
+    class="aspect-4/3 w-full object-cover object-[50%_60%] lg:aspect-9/4"
+  />
+  <div class="story-text mt-block">
+    <Content />
+  </div>
+</Section>
+
+<style>
+  .story-text > :global(p + p) {
+    margin-top: 1.25em;
+    max-width: 36rem; /* about 70 characters: Instrument Sans figures are wide, so 62ch came out near 90 */
+  }
+  .story-text > :global(p:first-child) {
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  /* The first paragraph stands in its own column, however many follow. */
+  @media (width >= 64rem) {
+    .story-text {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      column-gap: 6rem;
+      align-items: baseline;
+    }
+    .story-text > :global(p:first-child) {
+      grid-row: 1 / span 20;
+    }
+    .story-text > :global(p + p) {
+      grid-column: 2;
+    }
+    .story-text > :global(p:nth-child(2)) {
+      margin-top: 0;
+    }
+  }
+</style>
