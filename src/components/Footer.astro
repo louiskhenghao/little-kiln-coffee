@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+const all = await Promise.all([
+  getCollection('story'),
+  getCollection('beans'),
+  getCollection('menu'),
+  getCollection('visit'),
+]);
+const sample = all.some((entries) => entries.some((e) => e.data.sample));
+---
+<footer>
+  <p>© Little Kiln Coffee</p>
+  {sample && <p>Sample content: the beans, prices, menu, hours and address are placeholders.</p>}
+</footer>

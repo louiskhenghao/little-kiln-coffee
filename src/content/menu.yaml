@@ -1,0 +1,10 @@
+# sample: true means this menu and these prices are placeholders; replace them, then set sample to false.
+sample: true
+groups:
+  - name: Coffee
+    items:
+      - { name: Espresso, price: 3.5 }
+      - { name: Flat white, description: "Double shot, silky milk", price: 4.5 }
+  - name: Bakes
+    items:
+      - { name: Cardamom bun, description: Baked each morning, price: 4 }

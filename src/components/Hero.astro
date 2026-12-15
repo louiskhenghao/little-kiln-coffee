@@ -1,0 +1,8 @@
+---
+import { getEntry } from 'astro:content';
+const { data } = (await getEntry('story', 'story'))!;
+---
+<section id="top">
+  <h1>{data.headline}</h1>
+  <p>{data.intro}</p>
+</section>

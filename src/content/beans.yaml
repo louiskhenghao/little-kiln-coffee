@@ -1,0 +1,20 @@
+# sample: true means these beans and prices are placeholders; replace them, then set sample to false.
+sample: true
+season: Winter 2026
+beans:
+  - name: Glaze
+    origin: Huila, Colombia
+    producer: Finca La Esperanza
+    process: Washed
+    roast: light
+    notes: [red apple, caramel, jasmine]
+    price: 19
+    bagGrams: 250
+  - name: Bisque
+    origin: Sidama, Ethiopia
+    producer: Guji Smallholders Co-op
+    process: Natural
+    roast: medium
+    notes: [blueberry, cocoa, honey]
+    price: 21
+    bagGrams: 250

@@ -1,0 +1,13 @@
+# sample: true means this address, these hours and contacts are placeholders; replace them, then set sample to false.
+sample: true
+address:
+  street: 12 Kiln Lane
+  city: Portland
+  region: OR
+  postcode: "97205"
+hours:
+  - { days: Mon–Fri, hours: 7am–4pm }
+  - { days: Sat–Sun, hours: 8am–3pm }
+  - { days: Holidays, hours: Closed }
+phone: "+1 503 555 0142"
+email: hello@littlekiln.example
