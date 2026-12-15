@@ -9,7 +9,7 @@ interface Props {
 const { id, title, class: className } = Astro.props;
 ---
 
-<section id={id} class:list={['scroll-mt-header px-page py-section', className]}>
+<section id={id} class:list={['px-page py-section', className]}>
   <h2 class="mb-block text-title">{title}</h2>
   <slot />
 </section>

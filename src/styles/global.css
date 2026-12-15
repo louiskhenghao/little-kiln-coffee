@@ -58,6 +58,8 @@
 
 @layer base {
   :root {
+    /* Jump links and keyboard focus both stop below the sticky header. */
+    scroll-padding-top: var(--spacing-header);
     @media (width >= 48rem) {
       --spacing-header: 5rem;
     }
@@ -84,7 +86,7 @@
 @layer components {
   /* The main button. Use it on an <a> or a <button>. */
   .btn {
-    @apply inline-flex min-h-13 items-center justify-center rounded-button bg-cobalt px-7 py-3 text-body leading-tight font-semibold text-porcelain transition-colors;
+    @apply inline-flex min-h-13 items-center justify-center rounded-button bg-cobalt px-7 py-3 text-body leading-tight font-semibold text-porcelain motion-safe:transition-colors;
 
     &:hover {
       background-color: color-mix(in oklab, var(--color-cobalt), var(--color-iron) 35%);

@@ -7,7 +7,7 @@ const { address, hours, phone, email } = (await getEntry('visit', 'visit'))!.dat
 // Built from the content file, so a new address in visit.yaml moves the directions with it.
 const query = `${address.street}, ${address.city}, ${address.region} ${address.postcode}`;
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-const label = 'mb-3 font-sans text-small font-semibold tracking-[0.08em] uppercase';
+const label = 'mb-4 text-heading'; // the same h3 as the beans and the menu groups
 ---
 
 <Section id="visit" title="Where to find us" class="bg-celadon">

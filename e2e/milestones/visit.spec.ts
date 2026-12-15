@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 // The page must work without JavaScript, so the whole walk-through runs with it off.
@@ -53,9 +54,12 @@ for (const { device, ...viewport } of [
       );
       await expect(visit.locator('iframe')).toHaveCount(0);
 
-      // Phone and email work as links; the photo waits until it is scrolled to.
-      await expect(visit.locator('a[href^="tel:"]')).toHaveText(/555-01\d\d/);
-      await expect(visit.locator('a[href^="mailto:"]')).toHaveText(/@example\.com$/);
+      // Phone and email work as links to what they show (any number and address, so real ones pass too);
+      // the photo waits until it is scrolled to.
+      const tel = visit.locator('a[href^="tel:"]');
+      await expect(tel).toHaveAttribute('href', `tel:${(await tel.innerText()).replace(/[^\d+]/g, '')}`);
+      const mail = visit.locator('a[href^="mailto:"]');
+      await expect(mail).toHaveAttribute('href', `mailto:${(await mail.innerText()).trim()}`);
       const photo = visit.locator('img');
       await expect(photo).toHaveAttribute('loading', 'lazy');
       await photo.scrollIntoViewIfNeeded();
@@ -64,17 +68,21 @@ for (const { device, ...viewport } of [
       await screenshot(page, `Hours, phone and email, ${device}`);
     });
 
-    test('the footer closes the page and says the details are samples', async ({ page }) => {
+    test('the footer closes the page and says the details are samples while any are', async ({ page }) => {
       await page.goto('/');
       const footer = page.getByRole('contentinfo');
       await footer.scrollIntoViewIfNeeded();
       await expect(footer.getByRole('img', { name: 'Little Kiln Coffee' })).toBeVisible();
       const street = (await page.locator('#visit address').innerText()).split('\n')[0].trim();
       await expect(footer).toContainText(street);
-      await expect(footer.getByText(/sample details/i)).toBeVisible();
+      // The line follows the content files, so this still passes once the owner sets every `sample:` to false.
+      const anySample = ['story.md', 'beans.yaml', 'menu.yaml', 'visit.yaml'].some((file) =>
+        /^sample:\s*true\b/m.test(readFileSync(`src/content/${file}`, 'utf8')),
+      );
+      await expect(footer.getByText(/sample details/i)).toHaveCount(anySample ? 1 : 0);
       // No business structured data for search engines while the details are invented.
       await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
-      await screenshot(page, `Footer with the sample details line, ${device}`);
+      await screenshot(page, `Footer${anySample ? ' with the sample details line' : ''}, ${device}`);
     });
   });
 }

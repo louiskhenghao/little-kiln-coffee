@@ -23,7 +23,7 @@ const { Content } = await render(entry);
 <style>
   .story-text > :global(p + p) {
     margin-top: 1.25em;
-    max-width: 62ch;
+    max-width: 36rem; /* about 70 characters: Instrument Sans figures are wide, so 62ch came out near 90 */
   }
   .story-text > :global(p:first-child) {
     font-family: var(--font-display);
