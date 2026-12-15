@@ -1,5 +1,56 @@
 ---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import photo from '../assets/photos/visit.jpg';
 import Section from './Section.astro';
+const { address, hours, phone, email } = (await getEntry('visit', 'visit'))!.data;
+// Built from the content file, so a new address in visit.yaml moves the directions with it.
+const query = `${address.street}, ${address.city}, ${address.region} ${address.postcode}`;
+const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+const label = 'mb-3 font-sans text-small font-semibold tracking-[0.08em] uppercase';
 ---
 
-<Section id="visit" title="Where to find us" />
+<Section id="visit" title="Where to find us" class="bg-celadon">
+  <div class="grid items-start gap-block lg:grid-cols-[2fr_3fr] lg:gap-24">
+    <div class="grid gap-10">
+      <div>
+        <address class="font-display text-heading font-medium not-italic">
+          {address.street}<br />{address.city}, {address.region} {address.postcode}
+        </address>
+        <a href={directions} class="btn mt-6">Get directions</a>
+      </div>
+
+      <div>
+        <h3 class={label}>Opening hours</h3>
+        <dl class="max-w-md border-t border-glaze">
+          {
+            hours.map((row) => (
+              <div class="flex flex-wrap justify-between gap-x-6 border-b border-glaze py-3">
+                <dt class="font-medium">{row.days}</dt>
+                <dd>{row.hours}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div>
+        <h3 class={label}>Phone and email</h3>
+        <ul class="grid gap-2">
+          <li><a class="link" href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a></li>
+          <li><a class="link" href={`mailto:${email}`}>{email}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    {/* A stock photo of a café window seat: the alt text must not say it is ours. */}
+    <Image
+      src={photo}
+      alt="Two wooden chairs at a window counter in a quiet café, in daylight"
+      widths={[480, 800, 1200, 1600, 2064]}
+      sizes="(width >= 90rem) 45rem, (width >= 64rem) 50vw, 100vw"
+      loading="lazy"
+      class="aspect-4/3 w-full rounded-tl-kiln object-cover object-[60%_50%]"
+    />
+  </div>
+</Section>

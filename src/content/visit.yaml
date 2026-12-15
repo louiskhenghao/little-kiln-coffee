@@ -1,13 +1,16 @@
 # sample: true means this address, these hours and contacts are placeholders; replace them, then set sample to false.
+# The street is invented, 555-01xx numbers are reserved for fiction and example.com reaches no one.
+# "Get directions" searches Google Maps for the four address lines, so it follows whatever you enter here.
 sample: true
 address:
   street: 12 Kiln Lane
   city: Portland
   region: OR
   postcode: "97205"
+# Every day of the week, Monday first; days with the same hours share a row.
 hours:
-  - { days: Mon–Fri, hours: 7am–4pm }
-  - { days: Sat–Sun, hours: 8am–3pm }
-  - { days: Holidays, hours: Closed }
-phone: "+1 503 555 0142"
-email: hello@littlekiln.example
+  - { days: Monday, hours: Closed for roasting }
+  - { days: Tuesday – Friday, hours: 7 am – 4 pm }
+  - { days: Saturday – Sunday, hours: 8 am – 3 pm }
+phone: (503) 555-0142
+email: hello@example.com

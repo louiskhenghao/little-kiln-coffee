@@ -1,5 +1,7 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
+import Wordmark from './Wordmark.astro';
+// The sample line stays until no content file is marked `sample: true`, so invented facts cannot go live unnoticed.
 const all = await Promise.all([
   getCollection('story'),
   getCollection('beans'),
@@ -7,8 +9,19 @@ const all = await Promise.all([
   getCollection('visit'),
 ]);
 const sample = all.some((entries) => entries.some((e) => e.data.sample));
+const { address } = (await getEntry('visit', 'visit'))!.data;
 ---
-<footer>
-  <p>© Little Kiln Coffee</p>
-  {sample && <p>Sample content: the beans, prices, menu, hours and address are placeholders.</p>}
+
+<footer class="px-page py-12 lg:py-16">
+  <div class="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
+    <Wordmark class="h-10" />
+    <p>{address.street}, {address.city}, {address.region} {address.postcode}</p>
+  </div>
+  {
+    sample && (
+      <p class="mt-8 border-t border-glaze pt-6 text-small">
+        <strong class="font-semibold">Sample details:</strong> some facts on this page are placeholders, not yet the café’s own.
+      </p>
+    )
+  }
 </footer>
